@@ -385,6 +385,147 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-event
   .ccs, .srcs { grid-template-columns: 1fr; }
   .tiles { gap: 10px; }
 }
+/* =====================================================================
+   YANGI DIZAYN (04.12.2026): iOS uslubi — to'q ko'k yaltiroq fon, oq «shisha» kartochkalar.
+   Yuqoridagi qoidalarning ustidan yoziladi; hisob-kitobga tegmaydi.
+   ===================================================================== */
+:root, [data-theme="dark"] {
+  --bg: #0b1d63;
+  --navy1: #071450; --navy2: #0f2a8c; --navy3: #1d47c8;
+  --ink: #0b1a4a; --ink2: #2b3c78; --ink3: #6a79a6;
+  --card: #ffffff; --card2: #f5f8ff; --line: #dfe6f7; --field: #f1f5fd;
+  --p: #1f55ff; --p2: #3b82f6; --grad: linear-gradient(135deg, #3a6bff 0%, #1d3fd1 100%);
+  --ok: #17a34a; --warn: #f59e0b; --bad: #ef3b3b; --info: #2f7cf6; --cyan: #06b6d4;
+  --shadow: 0 26px 50px -26px rgba(2, 10, 60, .75), 0 2px 8px rgba(2, 10, 60, .12);
+  --lift: 0 18px 34px -16px rgba(2, 10, 60, .55);
+  --hl: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(10,30,110,.06);
+  --glow: #2a5bff;
+  --r: 26px;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
+  background: var(--navy1); color: var(--ink);
+}
+body::before {
+  background:
+    radial-gradient(70% 45% at 100% 0%, rgba(80, 130, 255, .55), transparent 70%),
+    radial-gradient(60% 40% at 0% 30%, rgba(40, 90, 230, .45), transparent 70%),
+    linear-gradient(165deg, var(--navy1) 0%, var(--navy2) 45%, var(--navy3) 100%);
+}
+body::after { background: radial-gradient(45% 30% at 85% 75%, rgba(120, 170, 255, .25), transparent 70%); }
+
+/* sarlavha — ko'k fon ustida oq matn */
+.top, [data-theme="dark"] .top { background: transparent; border-bottom: 1px solid rgba(255,255,255,.12); box-shadow: none; backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); }
+.brand b { color: #fff; font-size: 20px; letter-spacing: .01em; text-transform: uppercase; }
+.brand small { color: rgba(255,255,255,.72); }
+.logo, .gate .big:not([style*="--c"]) {
+  background: linear-gradient(180deg, #ffffff 0%, #e8eeff 100%); color: var(--p); border-radius: 50%;
+  box-shadow: 0 10px 24px -10px rgba(0,0,0,.6), inset 0 1px 0 #fff, inset 0 -2px 4px rgba(20,50,160,.12);
+}
+.stat-dot { color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.stat-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
+
+/* bo'limlar — «Soft / Hard» kabi segment */
+.tabs, [data-theme="dark"] .tabs { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); border-radius: 999px; padding: 4px; }
+.tab { color: rgba(255,255,255,.9); border-radius: 999px; padding: 9px 22px; }
+.tab[aria-selected="true"] { color: var(--p); background: linear-gradient(180deg, #fff 0%, #eef2ff 100%); box-shadow: 0 6px 16px -8px rgba(0,0,0,.5), inset 0 1px 0 #fff; text-shadow: none; }
+
+/* kartochkalar — oq, yaltiroq */
+.card, .pc, .cc, [data-theme="dark"] .card {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
+  border: 1px solid rgba(255,255,255,.85); box-shadow: var(--shadow), var(--hl); color: var(--ink);
+}
+.card-h h2 { font-size: 18px; font-weight: 800; }
+.badge-ic, .tile .th span { border-radius: 50%; }
+.hint, .muted { color: var(--ink3); }
+
+/* umumiy raqamlar — rasmdagidek oq plitkalar: ikonka, KICHIK SARLAVHA, yirik raqam, chiziq */
+.tiles { gap: 14px; }
+.tile, [data-theme="dark"] .tile {
+  color: var(--ink); padding: 16px 18px 14px; border-radius: 24px; border: 1px solid rgba(255,255,255,.9);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%); box-shadow: var(--shadow), var(--hl);
+}
+.tile .th { color: var(--ink2); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-shadow: none; }
+.tile .th span {
+  width: 34px; height: 34px; color: #fff;
+  background: var(--gloss), linear-gradient(135deg, color-mix(in srgb, var(--c) 65%, #fff) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 75%, #000) 100%);
+  box-shadow: 0 8px 16px -8px var(--c), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.tile .tv { color: var(--ink); font-size: clamp(17px, 5.2vw, 26px); font-weight: 800; letter-spacing: -.02em; margin-top: 10px; text-shadow: none; }
+.tile .tn { color: var(--ink3); text-shadow: none; font-weight: 700; }
+.tile .tb { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.tile .tb .tr { flex: 1; height: 7px; border-radius: 99px; background: #e7ecf7; overflow: hidden; box-shadow: inset 0 1px 2px rgba(10,30,110,.12); }
+.tile .tb .tr i { display: block; height: 100%; border-radius: 99px; background: var(--gloss), var(--c); }
+.tile .tb b { font-size: 12.5px; font-weight: 800; color: var(--ink2); }
+
+/* tugmalar va filtrlar — dumaloq «pill» */
+.qb { border-radius: 999px; padding: 9px 15px; background: #fff; border: 1.5px solid color-mix(in srgb, var(--c) 35%, #dfe6f7); box-shadow: 0 4px 10px -6px rgba(10,30,110,.35); }
+.ib { border-radius: 50%; background: #fff; border: 1.5px solid color-mix(in srgb, var(--c) 30%, #dfe6f7); }
+.chip { border-radius: 999px; background: #fff; border: 1.5px solid color-mix(in srgb, var(--c) 45%, #dfe6f7); padding: 10px 16px 10px 11px; box-shadow: 0 4px 10px -6px rgba(10,30,110,.35); }
+.chip .mk { border-radius: 50%; }
+input[type=date], input[type=text], input[type=search], select { min-height: 46px; border-radius: 14px; background: var(--field); border: 1.5px solid var(--line); font-size: 15px; }
+
+/* fayl tanlash */
+.drop, [data-theme="dark"] .drop { background: linear-gradient(180deg, #ffffff 0%, #f3f7ff 100%); border: 2px dashed color-mix(in srgb, var(--p) 45%, #fff); box-shadow: var(--shadow); }
+.drop .big { border-radius: 50%; }
+
+/* ---------- KALENDAR: katta, aniq, telefonda ham qulay ---------- */
+.monthnav .lbl { font-size: 17px; min-width: 140px; }
+.week div { font-size: 12px; color: var(--ink3); padding-bottom: 4px; }
+.week, .grid { gap: 8px; }
+.day, [data-theme="dark"] .day {
+  min-height: 74px; padding: 9px 10px; border-radius: 18px; color: var(--ink);
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--c) 10%, #fff) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--c) 35%, #e3e9f7);
+  box-shadow: 0 6px 14px -10px rgba(10,30,110,.45), inset 0 1px 0 #fff;
+}
+.day::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 4px; border-radius: 99px; background: var(--c); opacity: .9; }
+.day .n { font-size: 19px; font-weight: 800; }
+.day .s { font-size: 11px; }
+.day .dots { margin-bottom: 6px; }
+.day.inr { background: linear-gradient(180deg, #eaf0ff 0%, #dbe5ff 100%); border-color: color-mix(in srgb, var(--p) 45%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--p) 35%, transparent); }
+.day.end { background: var(--gloss), var(--grad); border-color: transparent; color: #fff; box-shadow: 0 12px 24px -10px var(--glow), inset 0 1px 0 rgba(255,255,255,.6); }
+.day.end::after { background: rgba(255,255,255,.85); }
+.day.today:not(.end) { box-shadow: inset 0 0 0 2.5px var(--cyan), 0 6px 14px -10px rgba(10,30,110,.45); }
+.day:disabled { opacity: .35; }
+.blank { min-height: 74px; }
+.lgd { background: #fff; border: 1px solid color-mix(in srgb, var(--c) 30%, #e3e9f7); }
+
+/* pastki panel va asosiy tugma */
+.dock-in, [data-theme="dark"] .dock-in { background: rgba(255,255,255,.94); border: 1px solid rgba(255,255,255,.9); border-radius: 26px; }
+.fab { border-radius: 50%; }
+.toast { border-radius: 999px; }
+
+/* ---------- telefon ---------- */
+@media (max-width: 819px) {
+  /* telefonda sarlavha sahifa bilan birga ketadi (ustma-ust tushmaydi); blur yo'q — aks holda pastki menyu sarlavhaga yopishib qoladi */
+  .top, [data-theme="dark"] .top { position: relative; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .brand b { font-size: 17px; }
+  .tabs, [data-theme="dark"] .tabs { background: rgba(8, 22, 90, .82); border-color: rgba(255,255,255,.22); border-radius: 26px; padding: 6px; backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); box-shadow: 0 18px 40px -16px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.18); }
+  .tab { border-radius: 20px; padding: 8px; font-size: 12.5px; }
+  .tiles { gap: 10px; }
+  .tile { padding: 14px; border-radius: 22px; }
+}
+@media (max-width: 560px) {
+  main { padding-left: 10px; padding-right: 10px; }
+  .card { padding: 14px 12px; border-radius: 24px; }
+  .week, .grid { gap: 5px; }
+  .day { min-height: 58px; padding: 7px 6px; border-radius: 14px; align-items: center; }
+  .day::after { left: 8px; right: 8px; bottom: 5px; height: 3.5px; }
+  .day .n { font-size: 18px; }
+  .day .dots { justify-content: center; margin-bottom: 5px; }
+  .day .dots i { width: 6px; height: 6px; }
+  .blank { min-height: 58px; }
+  .range { gap: 8px; }
+  .range .fld { flex: 1 1 calc(50% - 4px); }
+  .quick { width: 100%; gap: 6px; flex-wrap: nowrap; }
+  .quick .qb { flex: 1; justify-content: center; white-space: nowrap; padding: 9px 8px; font-size: 12.5px; gap: 5px; }
+  .quick .qb .i.sm { width: 13px; height: 13px; }
+  .quick .ib.sm { width: 38px; height: 38px; }
+  .monthnav { width: 100%; justify-content: space-between; }
+  .monthnav .ib.sm { width: 40px; height: 40px; }
+  .tile .tv { font-size: clamp(16px, 5.4vw, 22px); }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -524,7 +665,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-event
 // SOZLASH: Apps Script'ning «Anyone» deploy havolasi (Script properties'dagi TG_BOT_URL bilan bir xil)
 const API_URL = 'https://script.google.com/macros/s/AKfycbwip1uJdR64E3MACeUavQjnghqrwEnTmSF1Ol4XWH-6uORjN7iTuWm2V4VKxFYQdRXL/exec';
 // =====================================================================
-const BUILD = '2026-12-03a'; // Code.gs dagi BUILD bilan bir xil bo'lsin
+const BUILD = '2026-12-04a'; // Code.gs dagi BUILD bilan bir xil bo'lsin
 
 const tg = window.Telegram && window.Telegram.WebApp;
 const INIT = (tg && tg.initData) || '';
@@ -1682,9 +1823,10 @@ function payAccept(r, j) {
       byRow: new Map(x.pay.map((p) => [p[0], p])), pos: new Map(x.days.map((d, i) => [d[0], i])),
     };
     pay.S[x.source] = S;
-    if (!(saveTimers[x.source] || inflight[x.source] || failed[x.source]) || !keepMx[x.source]) pay.mx[x.source] = (r.saved && r.saved[x.source]) || {};
-    else pay.mx[x.source] = keepMx[x.source];
-    mxBase[x.source] = JSON.parse(JSON.stringify((r.saved && r.saved[x.source]) || {}));
+    if (!(saveTimers[x.source] || inflight[x.source] || failed[x.source]) || !keepMx[x.source]) {
+      pay.mx[x.source] = (r.saved && r.saved[x.source]) || {};
+      mxBase[x.source] = JSON.parse(JSON.stringify(pay.mx[x.source]));
+    } else pay.mx[x.source] = keepMx[x.source]; // asos (mxBase) eskisicha qoladi: aks holda qayta yuborishda boshqa xodimning belgisi o'chirilardi
   });
   Object.keys(failed).forEach((source) => { if (pay.S[source]) mxChanged(source); });
 }
@@ -1767,12 +1909,13 @@ function decide(S, it) {
   const x = span(S, c);
   const offDay = inList(own(S, c).off, it.date);
   // Ketgan kollektor: X ishdan ketgan, lekin tarixda mijoz shu kuni hali X nomida
-  if (!c.placeholder && !offDay && (!old || left) && x.e && it.date > x.e) {
+  if (!c.placeholder && !offDay && x.e && it.date > x.e) {
     return {
       who: NO_SET, code: 'gone', gone: c.name,
       why: left
         ? `Ketgan kollektor: ${c.name} — oxirgi ish kuni ${dmy(x.e)}; mijoz ${dmy(it.date)} da portfeldan chiqqan, oxirgi kollektori shu ketgan kollektor`
-        : `Ketgan kollektor: ${c.name} — oxirgi ish kuni ${dmy(x.e)}, mijoz ${dmy(it.date)} da hali uning nomida${note ? `; ${note}` : ''}`,
+        : old ? `Ketgan kollektor: ${c.name} — oxirgi ish kuni ${dmy(x.e)}; ${dmy(it.date)} oy oxiri: to'lov eskisiga yozilishi kerak edi, lekin u ketgan, yangisi (${cur || '—'}) shu kuni ishda emas`
+      : `Ketgan kollektor: ${c.name} — oxirgi ish kuni ${dmy(x.e)}, mijoz ${dmy(it.date)} da hali uning nomida${note ? `; ${note}` : ''}`,
     };
   }
   let tail = 'shu kun jadvalda o\'chirilgan';
@@ -1801,6 +1944,53 @@ function compact(set) {
     else out.push([d, d]);
   });
   return out.map(([a, b]) => (a === b ? a : `${a}..${b}`));
+}
+// Belgining shu davrga (birinchi..oxirgi to'lov) tegishli qismi. Boshqa oylarning belgilari saqlanib qoladi.
+const clipOut = (list) => compact(new Set([...expand(list)].filter((d) => d < pay.res.min || d > pay.res.max)));
+const handHere = (S, c) => {
+  const o = own(S, c);
+  return 's' in o || 'e' in o || ['on', 'off'].some((f) => (o[f] || []).some((x) => { const [a, b = a] = x.split('..'); return a <= pay.res.max && b >= pay.res.min; }));
+};
+/** ↺: qo'lda qo'yilgan sanalar va SHU davrdagi kun belgilari bekor qilinadi (boshqa oylarniki qoladi). */
+function resetHere(S, c) {
+  const all = pay.mx[S.source] || {};
+  const k = mxKey(c);
+  const o = all[k];
+  if (!o) return;
+  delete o.s;
+  delete o.e;
+  ['on', 'off'].forEach((f) => { if (o[f]) o[f] = clipOut(o[f]); });
+  tidy(all, k);
+}
+/**
+ * Saqlangandan keyin: sahifa shu orada o'zgartirmagan maydonlarga serverdagi umumiy holat olinadi (maydon bo'yicha).
+ * Javob — boshqa xodim o'zgartirgani olingan kollektorlar soni.
+ */
+function rebaseMx(cur, mine, fresh) {
+  let n = 0;
+  new Set([...Object.keys(cur), ...Object.keys(mine), ...Object.keys(fresh)]).forEach((k) => {
+    let hit = false;
+    ['s', 'e', 'off', 'on'].forEach((f) => {
+      const c = cur[k] && cur[k][f];
+      const m = mine[k] && mine[k][f];
+      const fr = fresh[k] && fresh[k][f];
+      if (canon(c) !== canon(m) || canon(fr) === canon(c)) return; // sahifada yangi o'zgarish bor yoki farq yo'q
+      const o = (cur[k] = cur[k] || {});
+      if (fr === undefined) delete o[f];
+      else o[f] = JSON.parse(JSON.stringify(fr));
+      hit = true;
+    });
+    if (cur[k] && !Object.keys(cur[k]).length) delete cur[k];
+    if (hit) n += 1;
+  });
+  return n;
+}
+/** Excel'dan oldin: kutilayotgan saqlashlar tugashini kutadi (30 soniyagacha). Javob — saqlanmagan portfellar. */
+async function waitSaves() {
+  flushSaves();
+  const busy = () => Object.keys(pay.S).some((n) => saveTimers[n] || inflight[n]);
+  for (let i = 0; i < 150 && busy(); i += 1) await new Promise((ok) => setTimeout(ok, 200));
+  return Object.keys(pay.S).filter((n) => failed[n] || saveTimers[n] || inflight[n]);
 }
 function setDay(S, c, date, on) {
   const all = (pay.mx[S.source] = pay.mx[S.source] || {});
@@ -1842,6 +2032,7 @@ async function saveMx(source) {
     const res = await call('payMatrixSave', source, JSON.parse(sent), base0);
     if (res && res.value) { mxBase[source] = res.value; fresh = res.value; }
     pay.saving[source] = 'saqlandi ✓';
+    if (res && res.conflicts && res.conflicts.length) pay.saving[source] = `✓ saqlandi · diqqat: ${res.conflicts.join(', ')} — boshqa xodim ham shu sanani o'zgartirgan edi, sizniki yozildi`;
     delete failed[source];
   } catch (e) {
     pay.saving[source] = `saqlanmadi: ${msgOf(e)}`;
@@ -1853,12 +2044,11 @@ async function saveMx(source) {
   if (fresh) {
     const mine = JSON.parse(sent);
     const cur = pay.mx[source] || (pay.mx[source] = {});
-    const others = Object.keys({ ...fresh, ...base0 }).filter((k) => canon(mine[k]) === canon(base0[k]) && canon(cur[k]) === canon(mine[k]) && canon(fresh[k]) !== canon(base0[k]));
-    if (others.length) {
-      others.forEach((k) => { if (fresh[k]) cur[k] = JSON.parse(JSON.stringify(fresh[k])); else delete cur[k]; });
+    const others = rebaseMx(cur, mine, fresh);
+    if (others) {
       pay.files = {};
       pay.rev += 1;
-      toast(`${source}: boshqa xodim ${others.length} ta kollektor belgisini o'zgartirgan — hisobga olindi`, 'ok');
+      toast(`${source}: boshqa xodim ${others} ta kollektor belgisini o'zgartirgan — hisobga olindi`, 'ok');
       if (pay.res) renderPayOut();
     }
   }
@@ -1936,7 +2126,7 @@ function rowState(r) {
   const own2 = [];
   r.at.forEach(({ S, c }) => {
     const x = span(S, c);
-    if (Object.keys(own(S, c)).length) hand = true;
+    if (handHere(S, c)) hand = true;
     if (shownDays(S).some(([d]) => active(S, c, d))) on = true;
     if (!x.set) return;
     set = true;
@@ -2008,8 +2198,16 @@ function drawPayOut(box) {
     const s = el('span');
     s.append(ico(icon, 'i sm'));
     th.append(s, document.createTextNode(label));
-    const pct = T.total.t.sum ? ` · ${Math.round(x.sum * 1000 / T.total.t.sum) / 10} %` : '';
-    t.append(th, el('div', 'tv num', money(x.sum)), el('div', 'tn', `${num(x.n)} ta${label === 'Jami' ? '' : pct}`));
+    t.append(th, el('div', 'tv num', money(x.sum)), el('div', 'tn', `${num(x.n)} ta`));
+    // rasmdagidek: ulushi chiziq bilan (Jami — 100 %)
+    const share = T.total.t.sum ? Math.round(x.sum * 1000 / T.total.t.sum) / 10 : 0;
+    const tb = el('div', 'tb');
+    const tr = el('div', 'tr');
+    const bar = el('i');
+    bar.style.width = `${Math.max(0, Math.min(100, share))}%`;
+    tr.append(bar);
+    tb.append(tr, el('b', 'num', `${share} %`));
+    t.append(tb);
     t.title = `${label}: ${money(x.sum)} · ${num(x.n)} ta`;
     tiles.append(t);
   });
@@ -2116,14 +2314,13 @@ function collectorCard(row, srcs) {
       const all = (pay.mx[S.source] = pay.mx[S.source] || {});
       const k = mxKey(x);
       const o = (all[k] = all[k] || {});
-      delete o.on;
-      delete o.off;
+      ['on', 'off'].forEach((f) => { if (o[f]) o[f] = clipOut(o[f]); }); // boshqa oylarning belgilari qoladi
       if (cb.checked) {
-        if (x.placeholder && !span(S, x).set) o.s = S.from;
+        if (x.placeholder && !span(S, x).set) { o.s = S.from; o.e = S.to; }
         if (!shownDays(S).some(([d]) => active(S, x, d))) {
           delete o.s;
           delete o.e;
-          if (x.placeholder) o.s = S.from;
+          if (x.placeholder) { o.s = S.from; o.e = S.to; }
         }
       } else if (x.placeholder) {
         delete o.s;
@@ -2157,7 +2354,7 @@ function collectorCard(row, srcs) {
   ['s', 'e'].forEach((f) => {
     const inp = el('input');
     inp.type = 'date';
-    inp.min = pay.res.min;
+    inp.min = f === 'e' ? addDays(pay.res.min, -1) : pay.res.min; // oxirgi ish kuni davrdan oldingi kun ham bo'lishi mumkin
     inp.max = pay.res.max;
     inp.value = st.set ? (f === 's' ? st.s : st.e) : '';
     inp.className = `${r.at.some(({ S, c: x }) => f in own(S, x)) ? 'own' : ''}${st.mix ? ' mix' : ''}`;
@@ -2175,7 +2372,7 @@ function collectorCard(row, srcs) {
   });
   if (st.hand) {
     foot.append(iconBtn('reset', 'Qo\'lda o\'zgartirilganini bekor qilish (tarixdagi holat)', () => {
-      r.at.forEach(({ S, c: x }) => { delete (pay.mx[S.source] || {})[mxKey(x)]; mxChanged(S.source); });
+      r.at.forEach(({ S, c: x }) => { resetHere(S, x); mxChanged(S.source); });
       renderPayOut();
     }, 'ib sm c-warn'));
     foot.lastChild.dataset.key = `r:${r.key}`;
@@ -2394,7 +2591,10 @@ async function payDownload() {
   if (!names.length || names.some((n) => !idConfirmed(pay.S[n]))) return;
   const f0 = pay.files['*'];
   if (f0 && !f0.name && !f0.error) return; // yozilmoqda
-  flushSaves();
+  pay.files = { '*': {} };
+  refreshDock();
+  const bad = await waitSaves();
+  if (bad.length) { pay.files = { '*': { error: `Belgilar saqlanmadi (${bad.join(', ')}): Excel eski belgilar bilan chiqmasin — birozdan so'ng qayta bosing` } }; refreshDock(); return; }
   const Ss = pay.S;
   const rev = pay.rev;
   pay.files = { '*': {} };
